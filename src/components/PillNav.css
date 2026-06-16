@@ -1,0 +1,194 @@
+/* ── Wrapper ─────────────────────────────────────────────────── */
+.pill-nav-wrapper {
+  position: fixed;
+  top: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 999;
+  opacity: 1;
+}
+
+/* ── Nav ─────────────────────────────────────────────────────── */
+.pill-nav {
+  --nav-h: 44px;
+  --pill-pad-x: 20px;
+  --pill-gap: 3px;
+  --base: #ffffff;
+  --pill-bg: #000000;
+  --hover-text: #000000;
+  --pill-text: #ffffff;
+
+  display: flex;
+  align-items: center;
+}
+
+/* ── Items container ─────────────────────────────────────────── */
+.pill-nav-items {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: var(--nav-h);
+  background: var(--base);
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* ── List ────────────────────────────────────────────────────── */
+.pill-list {
+  list-style: none;
+  display: flex;
+  align-items: stretch;
+  gap: var(--pill-gap);
+  margin: 0;
+  padding: 3px;
+  height: 100%;
+}
+
+.pill-list > li {
+  display: flex;
+  height: 100%;
+}
+
+/* ── Pill ────────────────────────────────────────────────────── */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0 var(--pill-pad-x);
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  text-decoration: none;
+  border-radius: 9999px;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  line-height: 0;
+}
+
+/* ── Hover circle ────────────────────────────────────────────── */
+.pill .hover-circle {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  border-radius: 50%;
+  background: var(--base);
+  z-index: 1;
+  display: block;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ── Label stack ─────────────────────────────────────────────── */
+.pill .label-stack {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  z-index: 2;
+}
+
+.pill .pill-label {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  line-height: 1;
+  will-change: transform;
+}
+
+.pill .pill-label-hover {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--hover-text);
+  z-index: 3;
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ── Active dot ──────────────────────────────────────────────── */
+.pill.is-active::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 10px;
+  background: var(--base);
+  border-radius: 50%;
+  z-index: 4;
+}
+
+/* ── Mobile ──────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .pill-nav-wrapper {
+    top: 16px;
+    width: calc(100% - 32px);
+    left: 16px;
+    transform: none;
+  }
+
+  .pill-nav-items {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pill-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 4px;
+    height: auto;
+  }
+
+  .pill-list > li {
+    height: 36px;
+  }
+
+  .pill {
+    font-size: 11px;
+    padding: 0 14px;
+  }
+}
+
+/* ── Logo </> ────────────────────────────────────────────────── */
+.pill-logo-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  margin-right: 6px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.pill-logo-btn:hover {
+  border-color: #00c8ff;
+  background: rgba(0, 200, 255, 0.08);
+}
+
+.pill-logo-code {
+  font-family: monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -1px;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.pill-logo-btn:hover .pill-logo-code {
+  color: #00c8ff;
+}
